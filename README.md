@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/spring-boot-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/spring-boot-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/spring-boot-steps) · [GitHub](https://github.com/webship/spring-boot-steps) · [Issues](https://github.com/webship/spring-boot-steps/issues) · [Releases](https://github.com/webship/spring-boot-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/spring-boot-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for what Spring Boot and Spring Security give every app, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js.
@@ -257,8 +261,12 @@ out?").
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/spring-boot-steps
+npm install --save-dev webship-js @webship-js/spring-boot-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-spring-boot`](https://webship.co/docs/webship-workspace/1.0.x/plugins/spring-boot) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-spring-boot#install).
 
 ## The test apps
 
@@ -308,6 +316,17 @@ The suite runs against three apps, each built in a DDEV project by
   redirect: a redirect to the login page is no error answer.
 - **Failures say what was found.** `Expected /owners/new to open for this session, but it answered HTTP 403.`,
   `The login page does not say "Bad credentials". It says: "Invalid credentials".`, with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Spring Boot (the build makes them with its own tools).
+
+| User | Role in Spring Boot | What they can do |
+| --- | --- | --- |
+| `administrator` | ADMIN | Admin pages |
+| `user` | USER | App pages |
+
+Roles as Spring Boot documents them: https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html
 
 ## Accounts
 
